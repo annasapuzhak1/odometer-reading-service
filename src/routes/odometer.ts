@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import sharp, { type Metadata } from "sharp";
-import { preprocessImage, /*createDigitVariants, preprocessImageVariants*/ } from "../services/imagePreprocessor.js";
-import { /*recogniseVariants, */ recognizeText } from "../services/ocr.js";
+import { preprocessImage } from "../services/imagePreprocessor.js";
+import { recognizeText } from "../services/ocr.js";
 import { parseOdometerReading } from "../services/odometerParser.js";
 
 const ALLOWED_IMAGE_TYPES = [
@@ -66,14 +66,6 @@ export async function odometerRoutes(app: FastifyInstance) {
                 message: "Could not extract a mileage reading from the provided image.",
             });
         }
-
-        // const variants = await createDigitVariants(imageBuffer);
-
-        // const ocrResults = await recogniseVariants(variants)
-
-        console.log('ocrResult', ocrResult)
-
-        //const reading = parseOdometerReading(ocrResult.text);
 
         return parsedResult;
     });
