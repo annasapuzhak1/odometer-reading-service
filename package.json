@@ -15,6 +15,7 @@
   "type": "module",
   "dependencies": {
     "@fastify/multipart": "^10.1.0",
+    "@google-cloud/vision": "^5.3.7",
     "fastify": "^5.10.0",
     "sharp": "^0.35.3",
     "tesseract.js": "^7.0.0"

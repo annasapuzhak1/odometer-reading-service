@@ -9,5 +9,11 @@ export async function preprocessImage(
 ): Promise<Buffer> {
     return sharp(imageBuffer)
         .autoOrient()
+        .resize({ width: 1200 })
+        .grayscale()
+        .normalise()
+        .linear(1.5, -30)
+        .sharpen({ sigma: 1.5 })
+        .png()
         .toBuffer();
 }
