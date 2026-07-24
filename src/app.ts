@@ -1,4 +1,4 @@
-import Fastify, { type FastifyError } from "fastify";
+import Fastify, { type FastifyInstance } from "fastify";
 import multipart from "@fastify/multipart";
 
 import { healthRoutes } from "./routes/health.js";
@@ -9,16 +9,22 @@ import {
     getMaxImageSizeBytes,
     getMaxImageSizeMB,
 } from "./config/imageSize.js";
+import { getBodyLimitBytes } from "./config/bodyLimit.js";
 
-export function buildApp() {
+export function buildApp(): FastifyInstance {
     const app = Fastify({
-        logger: true,
+        logger: {
+            level: process.env.LOG_LEVEL ?? "info",
+        },
+        bodyLimit: getBodyLimitBytes(),
     });
 
     app.register(multipart, {
         limits: {
             files: 1,
             fileSize: getMaxImageSizeBytes(),
+            fields: 5,
+            fieldSize: 1024,
         },
     });
 
